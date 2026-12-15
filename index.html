@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover">
 <title>قائمة الملفات · دكتور جاد</title>
 <meta name="claude:search" content="صفحة ملفات المنتجات لصيدلي بيعمل فيديوهات شرح طبي: كل فيديو ليه ملف بالمنتجات، بتختاره من كروت كفرات على شكل مروحة كوتشينة. فيها نبذة، وخانة اسألني، ووسيلة تواصل. تصميم كحلي.">
 <style>
@@ -14,12 +14,12 @@
 @font-face{font-family:Thmanyah;src:url(fonts/thmanyah_serif_display_Black.otf)}
 :root{--navy:#0E1A2C;--navy2:#132339;--line:rgba(169,179,194,.18);--txt:#EEF2F7;--mut:#A9B3C2;--or:#E0662B;--sky:#8DB4E2}
 *{box-sizing:border-box}
-html{background:var(--navy)}
-body{margin:0;color:var(--txt);font:16px/1.6 Plex,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip;
+html{background:var(--navy);overflow-x:hidden;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;color:var(--txt);font:16px/1.6 Plex,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden;min-width:320px;
 background:radial-gradient(1200px 600px at 80% -10%,rgba(141,180,226,.14),transparent 60%),radial-gradient(900px 500px at 0% 30%,rgba(224,102,43,.08),transparent 60%)}
 .wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,18px)}
 /* top bar */
-.bar{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(14,26,44,.72);border-bottom:1px solid var(--line)}
+.bar{position:sticky;top:0;z-index:50;background:rgba(14,26,44,.94);border-bottom:1px solid var(--line)}
 .bar .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
 .me{font-family:Thmanyah,Plex,serif;font-weight:900;display:flex;align-items:center;gap:12px;font-weight:700;font-size:18px;letter-spacing:.01em}
 .me img{width:40px;height:40px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px var(--navy),0 0 0 4px var(--or)}
@@ -35,28 +35,28 @@ h1 em{font-style:normal;color:var(--or)}
 .h2 h2{font-family:Thmanyah,Plex,serif;font-weight:900;font-size:clamp(30px,4.2vw,44px);margin:0}
 .h2 .count{color:var(--mut);font-size:14px}
 /* the orbit of the latest covers */
-.stage{position:relative;height:400px;margin-top:10px;overflow:visible;clip-path:inset(-60px 0 0 0);touch-action:pan-y;user-select:none;cursor:grab}
+.stage{position:relative;height:540px;margin-top:-60px;margin-bottom:-70px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent),linear-gradient(180deg,#000 62%,transparent 96%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent),linear-gradient(180deg,#000 62%,transparent 96%);mask-composite:intersect;touch-action:pan-y;user-select:none;cursor:grab}
 .stage:active{cursor:grabbing}
-.fan{position:absolute;left:50%;bottom:64px;width:0;height:0}
-.o{position:absolute;left:-55px;bottom:0;width:110px;transform-origin:50% 330%;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .3s}
+.fan{position:absolute;left:50%;bottom:134px;width:0;height:0}
+.o{position:absolute;left:-55px;bottom:0;width:110px;transform-origin:50% 330%;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .3s;will-change:transform;backface-visibility:hidden}
 .o.snap{transition:none}
 .o .pic{transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
 .o.up{z-index:300!important}
-.o{filter:brightness(var(--br,1)) saturate(var(--sa,1))}
-.o .card b{font-size:12px;color:#C9D1DC;transition:font-size .3s,color .3s}
+.o .pic::after{content:"";position:absolute;inset:0;background:#0A1322;opacity:var(--dk,0);transition:opacity .35s;pointer-events:none}.o.snap .pic::after{transition:none}
+.o .card b{display:inline-block;font-size:12px;color:#C9D1DC;transition:transform .3s,color .3s;white-space:nowrap}
 .o .card .tag{opacity:0;transition:opacity .25s}
-.o.up .card b{font-size:19px;color:var(--cg);position:relative;z-index:5;white-space:nowrap}
-.o.up .card .tag{opacity:1;color:#C9D1DC}
-.o.dim .pic{box-shadow:0 0 0 1px rgba(255,255,255,.08),0 18px 40px -14px rgba(0,0,0,.7)}
-.o.up .pic{transform:translateY(-22px) scale(1.12);box-shadow:0 0 0 2px var(--cg),0 30px 60px -10px rgba(0,0,0,.85),0 0 70px 0 var(--cg)}
-.arw{position:absolute;top:44%;z-index:400;width:52px;height:52px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(14,26,44,.7);backdrop-filter:blur(8px);color:#fff;font-size:22px;cursor:pointer;display:none;transition:.2s}
+.o.up .card b{transform:translateY(4px) scale(1.55);color:var(--cg);position:relative;z-index:5}
+.o.up .card .tag{opacity:1;color:#C9D1DC;display:block;margin-top:9px}
+
+.o.up .pic{transform:translateY(-22px) scale(1.12);box-shadow:0 0 0 2px var(--cg),0 0 36px 2px var(--cg)}
+.arw{position:absolute;top:44%;z-index:400;width:52px;height:52px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(14,26,44,.85);color:#fff;font-size:22px;cursor:pointer;display:none;transition:.2s}
 .arw:hover{background:var(--or);border-color:var(--or)}
 .arw.r{right:8px}.arw.l{left:8px}
 @media (hover:hover) and (pointer:fine){.arw{display:grid;place-items:center}}
 /* a cover card */
 .card{display:block;width:100%;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:center;cursor:pointer}
 .pic{position:relative;display:block;aspect-ratio:9/16;border-radius:2px;overflow:hidden;background:#EEE5D0;
-box-shadow:0 0 0 1px rgba(255,255,255,.14),0 18px 40px -14px rgba(0,0,0,.7),0 0 34px -6px var(--cg);transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+box-shadow:0 0 0 1px rgba(255,255,255,.14),0 10px 18px -8px rgba(0,0,0,.7);transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
 .pic img{width:100%;height:100%;object-fit:cover;display:block}
 .card:hover .pic,.card:focus-visible .pic{transform:translateY(-6px);box-shadow:0 0 0 1.5px var(--cg),0 26px 50px -14px rgba(0,0,0,.8),0 0 56px -2px var(--cg)}
 .card:focus-visible{outline:none}
@@ -108,15 +108,11 @@ background:#EEE5D0 radial-gradient(#D3C4A3 1.3px,transparent 1.6px) 0 0/22px 22p
 @media (max-width:640px){.about{grid-template-columns:1fr;padding:24px}.ask,.contact{padding:24px}}
 footer{margin-top:90px;border-top:1px solid var(--line);padding:26px 0 40px;color:var(--mut);font-size:13px;text-align:center}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}.group{opacity:1;transform:none}}
-</style>
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22260%22%20height%3D%22260%22%20viewBox%3D%220%200%20260%20260%22%20fill%3D%22none%22%20stroke%3D%22%232C4569%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cg%20transform%3D%22translate(40%2044)%20rotate(-30)%22%3E%3Crect%20x%3D%22-22%22%20y%3D%22-9%22%20width%3D%2244%22%20height%3D%2218%22%20rx%3D%229%22%2F%3E%3Cpath%20d%3D%22M0%20-9v18%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(150%2036)%22%3E%3Ccircle%20r%3D%2213%22%2F%3E%3Cpath%20d%3D%22M-9%200h18%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(222%2070)%20rotate(12)%22%3E%3Cpath%20d%3D%22M-12%20-14h24v6h-24zM-10%20-8h20v26a3%203%200%200%201-3%203h-14a3%203%200%200%201-3-3z%22%2F%3E%3Cpath%20d%3D%22M-6%204h12%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(96%20118)%22%3E%3Cpath%20d%3D%22M0%20-16c8%2010%2012%2016%2012%2022a12%2012%200%200%201-24%200c0-6%204-12%2012-22z%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(196%20160)%22%3E%3Ccircle%20cx%3D%22-14%22%20cy%3D%22-6%22%20r%3D%225%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%22-12%22%20r%3D%225%22%2F%3E%3Ccircle%20cx%3D%224%22%20cy%3D%2212%22%20r%3D%225%22%2F%3E%3Cpath%20d%3D%22M-9%20-7l16%20-4M10%20-7l-4%2014M-10%20-2l10%2011%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(36%20170)%22%3E%3Cpath%20d%3D%22M0%2018c-14-10-20-16-20-25a10%2010%200%200%201%2020-4a10%2010%200%200%201%2020%204c0%209-6%2015-20%2025z%22%2F%3E%3Cpath%20d%3D%22M-14%20-2h7l3-6%204%2012%203-6h7%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(128%20222)%22%3E%3Cpath%20d%3D%22M-14%20-16h28a14%2014%200%200%201-28%200zM0%20-2v16M-9%2016h18%22%2F%3E%3Cpath%20d%3D%22M-4%2010c8-4-8-10%200-16c6-4%208%202%204%204%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(236%20236)%20rotate(40)%22%3E%3Crect%20x%3D%22-16%22%20y%3D%22-7%22%20width%3D%2232%22%20height%3D%2214%22%20rx%3D%227%22%2F%3E%3Cpath%20d%3D%22M0%20-7v14%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") 0 0/260px 260px;opacity:.45;pointer-events:none;-webkit-mask-image:radial-gradient(ellipse 75% 70% at 50% 50%,transparent 25%,#000 100%);mask-image:radial-gradient(ellipse 75% 70% at 50% 50%,transparent 25%,#000 100%)}body{position:relative;z-index:0}.hb{position:relative;min-height:340px}.hb-t{position:relative;z-index:2;max-width:560px}.hb-c{position:absolute;left:max(4vw,18px);top:40px;width:min(46vw,420px);height:300px;z-index:1}.hb-c img{position:absolute;left:calc(var(--i)*22%);top:calc(var(--i)*10px);width:34%;aspect-ratio:9/16;object-fit:cover;border-radius:2px;transform:rotate(calc(-12deg + var(--i)*8deg));box-shadow:0 0 0 1px rgba(255,255,255,.15),0 16px 30px -10px #000}@media(max-width:700px){.hb-c{position:relative;left:auto;top:auto;width:100%;height:210px;margin-bottom:10px}.hb-c img{width:26%;left:calc(6% + var(--i)*22%)}}</style>
 </head>
 <body>
 <div class="bar"><div class="wrap"><div class="me"><img src="img/dr-jad.webp" alt="">دكتور جاد</div><small>منتجات كل فيديو في مكان واحد</small></div></div>
-<header class="wrap hero">
-  <span class="eyebrow"><i></i>ملفات المنتجات</span>
-  <h1>قائمة <em>الملفات</em></h1>
-  <p class="lead">كل فيديو ليه ملف بالمنتجات اللي اتكلمنا عنها. دوس على الكفر يفتحلك الملف.</p>
-</header>
+<header class="wrap hero hb"><div class="hb-c"><img src="img/covers-s/heel.webp" style="--i:0" alt=""><img src="img/covers-s/constipation.webp" style="--i:1" alt=""><img src="img/covers-s/goose.webp" style="--i:2" alt=""><img src="img/covers-s/oily-skin.webp" style="--i:3" alt=""></div><div class="hb-t"><span class="eyebrow"><i></i>ملفات المنتجات</span><h1>قائمة <em>الملفات</em></h1><p class="lead">كل فيديو ليه ملف بالمنتجات اللي اتكلمنا عنها. دوس على الكفر يفتحلك الملف.</p></div></header>
 <main class="wrap">
   <div class="h2"><h2>الأحدث</h2><span class="count">اسحب يمين وشمال</span></div>
   <div class="stage" id="s1"><button class="arw r" aria-label="اللي قبله">→</button><div class="fan"></div><button class="arw l" aria-label="اللي بعده">←</button></div>
@@ -154,7 +150,7 @@ const NAME = { heel: "كعب القدم", constipation: "الإمساك", "oily-
 const TITLE = { forehead: ["حبوب", "الجبهة!"], pores: ["مسام", "الوش!"], blackheads: ["الرؤوس", "السودا!"], halat: ["الهالات", "السودا!"], baldness: ["الصلع", "الوراثي!"], dandruff: ["قشرة", "الشعر!"], breath: ["ريحة", "البق!"], knee: ["وجع", "الركبة!"], disc: ["ألم", "الضهر!"], piles: ["البواسير", "!"] };
 const COVER = new Set(["heel", "constipation", "goose", "oily-skin", "normal-skin", "sweat", "pores", "forehead", "knee", "piles", "baldness", "disc", "breath", "blackheads", "halat", "dandruff"]);
 const G = { skin: { t: "البشرة", c: "#FFB627" }, hair: { t: "الشعر", c: "#FF4D7D" }, body: { t: "الجسم", c: "#22D37F" }, smell: { t: "النظافة", c: "#3FA9FF" } };
-const pic = (f) => COVER.has(f.id) ? `<img src="img/covers/${f.id}.png" alt="${NAME[f.id]}" loading="lazy" draggable="false">`
+const pic = (f) => COVER.has(f.id) ? `<img src="img/covers-s/${f.id}.webp" alt="${NAME[f.id]}" width="360" height="640" decoding="async" draggable="false">`
   : `<span class="gen"><span class="t">${TITLE[f.id][0]} <span>${TITLE[f.id][1]}</span></span>${ICON[f.c]}</span>`;
 const card = (f) => `<button class="card" data-id="${f.id}" style="--cg:${G[f.c].c}"><span class="pic">${f.isNew ? '<span class="new">جديد</span>' : ""}${pic(f)}</span><b>${NAME[f.id]}</b><span class="tag">${G[f.c].t}</span></button>`;
 // a still fan of cards on a half circle, like a hand of playing cards: a drag turns it by exactly the finger's distance,
@@ -163,41 +159,40 @@ function Fan(stage, list, onMove) {
   // an endless ring: after the last card comes the first again; cards overlap, the middle one stands out,
   // the ones beside it fade step by step to darker at the edges
   const fan = stage.querySelector(".fan"), STEP = 7.5;
-  let items = [], n = 0, m = 0, pos = 0, drag = null, start = 0, moved = 0, hov = -1, files = [];
-  const wrap = (d) => { d = ((d % n) + n) % n; return d > n / 2 ? d - n : d; };
+  let last = -1, raf = 0, items = [], n = 0, m = 0, pos = 0, drag = null, start = 0, moved = 0, hov = -1, files = [];
+  const wrap = (d) => d, cl = (v, a, b) => Math.max(a, Math.min(b, v));
   function place(snap) {
-    const mid = ((Math.round(pos) % n) + n) % n;
+    const mid = cl(Math.round(pos), 0, n - 1);
     items.forEach((el, i) => {
       const d = wrap(i - pos), ad = Math.abs(d);
       el.classList.toggle("snap", !!snap);
       // a clear gap on both sides of the middle card, so its cover and name stand free; while dragging, the side cards slide over to the other side
       el.style.transform = `rotate(${-(d * STEP + 3.5 * Math.max(-1, Math.min(1, d)))}deg)`;
       el.style.zIndex = 200 - Math.round(ad * 10);
-      el.style.opacity = ad > 5.5 ? 0 : 1;
-      el.style.setProperty("--br", Math.max(0.28, 1 - ad * 0.24).toFixed(2));
-      el.style.setProperty("--sa", Math.max(0.2, 1 - ad * 0.28).toFixed(2));
+      el.style.opacity = cl(5.5 - ad, 0, 1).toFixed(2);
+      el.style.setProperty("--dk", Math.min(0.72, ad * 0.2).toFixed(2));
       el.classList.toggle("up", i === mid);
     });
-    onMove && onMove(files[mid % m]);
+    if (mid % m !== last) { last = mid % m; onMove && onMove(files[last]); }
   }
   function set(l, at = 0) {
-    files = l; m = l.length;
-    const rep = Math.max(1, Math.ceil(12 / m)), all = Array.from({ length: rep }, () => l).flat(); n = all.length;
+    files = l; m = l.length; last = -1;
+    const all = l; n = all.length;
     pos = at;
     fan.innerHTML = all.map((f) => `<div class="o">${card(f)}</div>`).join("");
     items = [...fan.children];
     place(true); requestAnimationFrame(() => place());
   }
-  const go = (k) => { pos = Math.round(pos) + k; place(); };
+  const go = (k) => { pos = cl(Math.round(pos) + k, 0, n - 1); place(); };
   stage.querySelector(".arw.l").onclick = () => go(1);
   stage.querySelector(".arw.r").onclick = () => go(-1);
   stage.addEventListener("pointerdown", (e) => { if (e.target.closest(".arw")) return; drag = e.clientX; start = pos; moved = 0; });
-  stage.addEventListener("pointermove", (e) => { if (drag === null) return; const dx = e.clientX - drag; moved = Math.abs(dx); if (moved > 4) { stage.setPointerCapture(e.pointerId); pos = start + dx / 60; place(true); } });
-  const end = (e) => { if (drag === null) return; drag = null;
+  stage.addEventListener("pointermove", (e) => { if (drag === null) return; const dx = e.clientX - drag; moved = Math.abs(dx); if (moved > 4) { stage.setPointerCapture(e.pointerId); pos = cl(start + dx / 60, -0.35, n - 0.65); if (!raf) raf = requestAnimationFrame(() => { raf = 0; place(true); }); } });
+  const end = (e) => { if (drag === null) return; drag = null; if (raf) { cancelAnimationFrame(raf); raf = 0; }
     if (moved < 6) { const c = e.target.closest(".card"); if (c) { const i = items.findIndex((x) => x.contains(c)), d = wrap(i - pos);
       // a side card comes to the middle first, then opens
-      if (Math.abs(d) < 0.5) show(c.dataset.id); else { pos = Math.round(pos + d); place(); setTimeout(() => show(c.dataset.id), 480); } } return; }
-    pos = Math.round(pos); place(); };
+      if (Math.abs(d) < 0.5) show(c.dataset.id); else { pos = cl(Math.round(pos + d), 0, n - 1); place(); setTimeout(() => show(c.dataset.id), 480); } } return; }
+    pos = cl(Math.round(pos), 0, n - 1); place(); };
   stage.addEventListener("pointerup", end); stage.addEventListener("pointercancel", end);
   return { set, go };
 }

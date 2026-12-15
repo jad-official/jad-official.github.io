@@ -1,5 +1,5 @@
 // Shared by the three design options: the files, the problems with their drawn icons, the reader, the scroll reveal.
-// (Each option only lays these out differently.) Images live in img/<id>-<n>.webp.
+// (Each option only lays these out differently.) Images live in ../img/<id>-<n>.webp.
 window.JAD = (() => {
   const FILES = [
     { id: "heel", t: "علاج تشقق الكعب", c: "body", n: 2, k: "كعب شقوق رجل قدم يوريا حجر خفاف", isNew: 1 },
