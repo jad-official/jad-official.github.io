@@ -2,355 +2,391 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ملفات المنتجات · دكتور جاد</title>
-<meta name="claude:search" content="مكتبة ملفات منتجات من سلسلة «مشكلة وحلها»: لكل مشكلة ملف فيه منتج مصري وواحد عالمي لكل خطوة. الزائر يختار قسم بلون، ويفتح الملف كتاب بيتقلب صفحة صفحة بالسحب أو الأسهم. ورق منقط وأغلفة ملفات ملوّنة وزراير واضحة، شبه رف ملفات في صيدلية.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover">
+<title>قائمة الملفات · دكتور جاد</title>
+<meta name="claude:search" content="صفحة ملفات المنتجات لصيدلي بيعمل فيديوهات شرح طبي: كل فيديو ليه ملف بالمنتجات، بتختاره من كروت كفرات على شكل مروحة كوتشينة. فيها نبذة، وخانة اسألني، ووسيلة تواصل. تصميم كحلي.">
 <style>
-/* VOICE: a pharmacist's friendly shelf; warm, clear, Egyptian Arabic.
-   IDEA: a pharmacy shelf of coloured file folders; each opens into a book you flip.
-   PICTURE: navy hero set with his photo ring beside a drawn stack of folders; folders tilt and lift on hover.
-   COLOUR and TYPE: dotted paper, navy ink, deep orange buttons with ink border and hard offset shadow; one colour per section; IBM Plex Sans Arabic.
-   LAYOUT: hero band, sticky section chips, folder grid; reader = flip book with big arrows, dots and next-file buttons. */
-:root{color-scheme:light dark;
---paper:light-dark(#EEE5D0,#141C26);--dot:light-dark(#D3C4A3,#223040);
---card:light-dark(#FFFDF8,#1E2935);--ink:light-dark(#1F2A3A,#F3ECDF);--mute:light-dark(#5B5045,#BDB3A3);
---edge:light-dark(#1F2A3A,#0A0F15);--navy:#1F2A3A;
---btn:#B9501F;--btnH:#A14318;--or:#D2693A;
---skin:#B9501F;--hair:#2F5F8F;--smell:#3F6E4C;--body:#7E3F27;
---sh:4px 4px 0 var(--edge)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:84px}
-body{margin:0;background-color:var(--paper);background-image:radial-gradient(var(--dot) 2.2px,transparent 2.6px);background-size:44px 44px;
-color:var(--ink);font:16px/1.65 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
-a{color:inherit}
-.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
-.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-/* buttons: solid, bordered, hard shadow = obviously pressable */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-weight:700;font-size:16px;line-height:1.2;
-min-height:50px;padding:12px 22px;border-radius:14px;border:3px solid var(--edge);background:var(--btn);color:#fff;text-decoration:none;cursor:pointer;
-box-shadow:var(--sh);transition:transform .12s ease,box-shadow .12s ease,background .12s}
-.btn:hover{background:var(--btnH);transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--edge)}
-.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--edge)}
-.btn.ghost{background:var(--card);color:var(--ink)}
-.btn.ghost:hover{background:light-dark(#F6EBD7,#263342)}
-.btn:focus-visible,.chip:focus-visible,.folder:focus-visible,.dot:focus-visible{outline:3px solid var(--or);outline-offset:3px}
-.btn svg{width:20px;height:20px;flex:none}
+/* his brief 2026-12-15: navy, sharp and clear like a global company's site, in the products PDFs' colours (not the videos' paper);
+   every card is the video's own cover, never the open file. Latest = an orbit of covers; then «كل الملفات» with group names that
+   light the line in their colour. */
+@font-face{font-family:Plex;src:url(fonts/plex-arabic-400-arabic.woff2);font-weight:400}
+@font-face{font-family:Plex;src:url(fonts/plex-arabic-700-arabic.woff2);font-weight:700}
+@font-face{font-family:Thmanyah;src:url(fonts/thmanyah_serif_display_Black.otf)}
+:root{--navy:#0E1A2C;--navy2:#132339;--line:rgba(169,179,194,.18);--txt:#EEF2F7;--mut:#A9B3C2;--or:#E0662B;--sky:#8DB4E2}
+*{box-sizing:border-box}
+html{background:var(--navy);overflow-x:hidden;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;color:var(--txt);font:16px/1.6 Plex,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden;min-width:320px;
+background:radial-gradient(1200px 600px at 80% -10%,rgba(141,180,226,.14),transparent 60%),radial-gradient(900px 500px at 0% 30%,rgba(224,102,43,.08),transparent 60%)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,18px)}
+/* top bar */
+.bar{position:sticky;top:0;z-index:50;background:rgba(14,26,44,.94);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.me{font-family:Thmanyah,Plex,serif;font-weight:900;display:flex;align-items:center;gap:12px;font-weight:700;font-size:18px;letter-spacing:.01em}
+.me img{width:40px;height:40px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px var(--navy),0 0 0 4px var(--or)}
+.bar small{color:var(--mut);font-size:13px}
 /* hero */
-.hero{background:var(--navy);color:#F3ECDF;border-bottom:4px solid #0A0F15}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(18px,4vw,56px);align-items:center;padding-block:clamp(30px,6vw,72px)}
-.kick{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:15px;color:#F2B08C;margin-bottom:12px}
-.kick i{width:28px;height:3px;background:var(--or);display:inline-block;border-radius:2px}
-h1{font-size:clamp(38px,6.4vw,64px);line-height:1.05;margin:0 0 14px;font-weight:700;text-wrap:balance}
-h1 em{font-style:normal;color:#F0874F}
-.lead{font-size:18px;max-width:30em;margin:0 0 22px;color:#D8CFC0}
-.lead b{color:#fff}
-.stats{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 26px;padding:0;list-style:none}
-.stats li{background:#2A3850;border:2px solid #3D4F6B;border-radius:12px;padding:6px 14px;font-size:15px;color:#E8E0D2}
-.stats b{color:#fff;font-size:18px;margin-inline-end:4px}
-.hero .btn{border-color:#0A0F15;box-shadow:4px 4px 0 #0A0F15}
-.art svg{display:block;width:100%;max-width:400px;margin-inline:auto;height:auto}
-.art .float{animation:float 5s ease-in-out infinite}
-@keyframes float{50%{transform:translateY(-8px)}}
-/* pulse divider */
-.pulse{display:block;width:100%;height:34px;margin:6px 0 0}
-/* chips */
-.bar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(6px);border-bottom:2px solid color-mix(in srgb,var(--edge) 25%,transparent)}
-.bar .wrap{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding-block:12px}
-.chips{display:flex;gap:8px;flex-wrap:wrap;flex:1 1 auto}
-.chip{display:inline-flex;align-items:center;gap:8px;font:inherit;font-weight:700;font-size:15px;min-height:46px;padding:8px 16px;border-radius:40px;
-border:3px solid var(--edge);background:var(--card);color:var(--ink);cursor:pointer;transition:transform .12s}
-.chip:hover{transform:translateY(-2px)}
-.chip .n{font-size:13px;min-width:24px;height:24px;border-radius:12px;display:inline-grid;place-items:center;background:light-dark(#EFE5D2,#2A3746);padding:0 6px}
-.chip .sw{width:12px;height:12px;border-radius:50%;background:var(--c);border:2px solid var(--edge)}
-.chip[aria-pressed=true]{background:var(--c,var(--navy));color:#fff;box-shadow:3px 3px 0 var(--edge)}
-.chip[aria-pressed=true] .n{background:#ffffff33;color:#fff}
-.search{position:relative;flex:0 1 280px}
-.search input{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:3px solid var(--edge);border-radius:40px;padding:10px 44px 10px 16px;min-height:46px}
-.search input:focus{outline:3px solid var(--or);outline-offset:2px}
-.search svg{position:absolute;right:14px;top:50%;transform:translateY(-50%);width:20px;height:20px;pointer-events:none}
-/* folders */
-.sec{padding-block:clamp(22px,4vw,40px) 50px}
-.sec h2{font-size:clamp(24px,3.2vw,32px);margin:0 0 6px;line-height:1.2}
-.sec .sub{margin:0 0 26px;color:var(--mute)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,255px),1fr));gap:34px 26px}
-.folder{position:relative;display:block;text-decoration:none;color:var(--ink);padding-top:31px;transition:transform .2s ease}
-.folder .tab{position:absolute;z-index:1;top:0;right:18px;height:34px;padding:0 16px;border:3px solid var(--edge);border-bottom:0;border-radius:12px 12px 0 0;
-background:var(--c);color:#fff;font-weight:700;font-size:14px;display:flex;align-items:center;gap:6px}
-.folder .body{position:relative;background:var(--card);border:3px solid var(--edge);border-radius:4px 16px 16px 16px;box-shadow:var(--sh);overflow:hidden;transition:box-shadow .2s}
-.folder .peek{position:relative;height:190px;overflow:hidden;background:var(--c);border-bottom:3px solid var(--edge)}
-.folder .peek img{position:absolute;left:50%;top:18px;width:78%;translate:-50% 0;border:2px solid var(--edge);border-radius:8px 8px 0 0;box-shadow:0 -2px 0 #0002;transition:translate .25s ease,rotate .25s ease;background:#fff}
-.folder .peek .p2{width:70%;top:30px;rotate:-5deg;opacity:.9}
-.folder .new{position:absolute;top:10px;left:10px;z-index:2;background:#FFE08A;color:#3A2A00;border:2px solid var(--edge);border-radius:20px;padding:2px 10px;font-size:13px;font-weight:700;rotate:-6deg}
-.folder .meta{padding:14px 16px 16px}
-.folder h3{font-size:20px;line-height:1.3;margin:0 0 4px}
-.folder p{margin:0 0 12px;font-size:14px;color:var(--mute)}
-.folder .open{display:flex;width:100%;min-height:46px}
-.folder:hover{transform:translateY(-4px)}
-.folder:hover .peek img{translate:-50% -10px}
-.folder:hover .peek .p2{rotate:-9deg}
-.empty{grid-column:1/-1;text-align:center;padding:40px 16px;background:var(--card);border:3px dashed var(--edge);border-radius:16px}
-footer{background:var(--navy);color:#D8CFC0;border-top:4px solid #0A0F15}
-footer .wrap{padding-block:22px 30px;font-size:14px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
-footer b{color:#fff}
-/* reader */
-#reader{display:none;min-height:100vh}
-body.read #home{display:none}
-body.read #reader{display:block}
-.rtop{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;border-bottom:4px solid #0A0F15}
-.rtop .wrap{display:flex;align-items:center;gap:12px;min-height:70px;padding-block:10px;flex-wrap:wrap}
-.rtop .btn{min-height:46px;padding:8px 16px;box-shadow:3px 3px 0 #0A0F15;border-color:#0A0F15}
-.rtop .btn.ghost{background:#2A3850;color:#fff}
-.rtop h2{flex:1;margin:0;font-size:clamp(18px,2.4vw,24px);line-height:1.25}
-.rtop .tagc{display:inline-block;font-size:13px;font-weight:700;background:var(--c);border:2px solid #0A0F15;border-radius:20px;padding:1px 10px;margin-inline-start:8px;vertical-align:middle}
-.copied{font-size:14px;color:#FFD3B8;font-weight:700;min-width:5em}
-.stage{max-width:760px;margin:0 auto;padding:22px max(3vw,10px) 0}
-.book{position:relative;perspective:1800px;touch-action:pan-y;user-select:none}
-.page{display:block;width:100%;height:auto;border:3px solid var(--edge);border-radius:10px;box-shadow:6px 6px 0 var(--edge);background:#fff;transform-origin:right center;backface-visibility:hidden}
-.book.flipback .page{transform-origin:left center}
-.dock{position:sticky;bottom:12px;z-index:15;max-width:760px;margin:16px auto 0;width:calc(100% - 20px);display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px;background:var(--card);border:3px solid var(--edge);border-radius:20px;box-shadow:var(--sh)}
-.dock .btn{min-height:50px;padding:10px 16px}
-.dock .btn:disabled{opacity:.3;cursor:default;transform:none;box-shadow:none;background:light-dark(#9C8F7E,#4A5462)}
-.dock .mid{display:flex;flex-direction:column;align-items:center;gap:6px}
-.count{font-weight:700;font-size:16px}
-.dots{display:flex;gap:8px}
-.dot{width:14px;height:14px;border-radius:50%;border:2.5px solid var(--edge);background:var(--card);padding:0;cursor:pointer}
-.dot[aria-current=true]{background:var(--btn);width:30px;border-radius:8px}
-.hint{text-align:center;font-size:14px;color:var(--mute);margin:14px 16px 0}
-.big{font-size:14px;font-weight:700;color:var(--ink)}
-.next{max-width:860px;margin:18px auto 50px;padding:0 16px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.next .btn{flex:1 1 240px}
-@media(max-width:700px){
- .hero .wrap{grid-template-columns:1fr}.art{order:-1}.art svg{max-width:270px}
- .search{flex:1 1 100%}
- .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-4px;padding:2px 4px 6px}.chip{flex:none}
- .dock .btn span{display:none}.dock .btn{padding:10px 14px}
- .rtop h2{flex-basis:100%;order:-1}
-}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.art .float{animation:none}.folder,.folder .peek img,.btn,.chip{transition:none}}
-</style>
+.hero{padding-top:72px;padding-bottom:28px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--sky);letter-spacing:.04em;padding:6px 14px;border:1px solid rgba(141,180,226,.35);border-radius:999px}
+.eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--or);box-shadow:0 0 10px var(--or)}
+h1{font-family:Thmanyah,Plex,serif;font-weight:900;font-size:clamp(40px,7.4vw,104px);line-height:1.02;margin:18px 0 12px;letter-spacing:-.01em}
+h1 em{font-style:normal;color:var(--or)}
+.lead{color:var(--mut);font-size:clamp(16px,2vw,19px);max-width:560px;margin:0}
+.h2{position:relative;z-index:20;display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin:56px 0 6px}
+.h2 h2{font-family:Thmanyah,Plex,serif;font-weight:900;font-size:clamp(30px,4.2vw,44px);margin:0}
+.h2 .count{color:var(--mut);font-size:14px}
+/* the orbit of the latest covers */
+.stage{position:relative;height:540px;margin-top:-60px;margin-bottom:-70px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent),linear-gradient(180deg,#000 62%,transparent 96%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent),linear-gradient(180deg,#000 62%,transparent 96%);mask-composite:intersect;touch-action:pan-y;user-select:none;cursor:grab}
+.stage:active{cursor:grabbing}
+.fan{position:absolute;left:50%;bottom:134px;width:0;height:0}
+.o{position:absolute;left:-55px;bottom:0;width:110px;transform-origin:50% 100%;will-change:transform,opacity;backface-visibility:hidden}
+.o .pic{transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+.o.up{z-index:300!important}
+.o .pic::after{content:"";position:absolute;inset:0;background:#0A1322;opacity:var(--dk,0);pointer-events:none}
+.o .card b{display:inline-block;font-size:12px;color:#C9D1DC;transition:transform .3s,color .3s;white-space:nowrap}
+.o .card .tag{opacity:0;transition:opacity .25s}
+.o.up .card b{transform:translateY(4px) scale(1.55);color:var(--cg);position:relative;z-index:5}
+.o.up .card .tag{opacity:1;color:#C9D1DC;display:block;margin-top:9px}
+
+.o.up .pic{transform:translateY(-22px) scale(1.12);box-shadow:0 0 0 2px var(--cg),0 0 36px 2px var(--cg)}
+.arw{position:absolute;top:44%;z-index:400;width:52px;height:52px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(14,26,44,.85);color:#fff;font-size:22px;cursor:pointer;display:none;transition:.2s}
+.arw:hover{background:var(--or);border-color:var(--or)}
+.arw.r{right:8px}.arw.l{left:8px}
+@media (hover:hover) and (pointer:fine){.arw{display:grid;place-items:center}}
+/* a cover card */
+.card{display:block;width:100%;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:center;cursor:pointer}
+.pic{position:relative;display:block;aspect-ratio:9/16;border-radius:2px;overflow:hidden;background:#EEE5D0;
+box-shadow:0 0 0 1px rgba(255,255,255,.14),0 10px 18px -8px rgba(0,0,0,.7);transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+.pic img{width:100%;height:100%;object-fit:cover;display:block}
+.card:hover .pic,.card:focus-visible .pic{transform:translateY(-6px);box-shadow:0 0 0 1.5px var(--cg),0 26px 50px -14px rgba(0,0,0,.8),0 0 56px -2px var(--cg)}
+.card:focus-visible{outline:none}
+.card b{display:block;margin-top:8px;font-family:Thmanyah,Plex,serif;font-weight:900;font-size:17px}
+.card .tag{display:block;font-size:12px;font-weight:700;color:var(--cg);letter-spacing:.03em}
+.new{position:absolute;top:10px;inset-inline-start:10px;z-index:2;font-size:11px;font-weight:700;color:#fff;background:var(--or);padding:2px 10px;border-radius:999px}
+/* a cover drawn in our cover style for videos whose cover file is not on this computer */
+.gen{position:absolute;inset:0;display:grid;grid-template-rows:38% auto 1fr;justify-items:center;
+background:#EEE5D0 radial-gradient(#D3C4A3 1.3px,transparent 1.6px) 0 0/22px 22px}
+.gen .t{grid-row:2;font-weight:700;font-size:17px;line-height:1.15;color:#1F2A3A;padding:0 10px}
+.gen .t span{color:#D2693A}
+.gen svg{grid-row:3;width:52%;align-self:center;color:#1F2A3A}
+/* the line and the group names */
+.rule{height:2px;margin:46px 0 0;background:var(--line);position:relative;overflow:hidden}
+.rule::after{content:"";position:absolute;inset:0;background:var(--lc,transparent);box-shadow:0 0 16px var(--lc,transparent);transform:scaleX(0);transform-origin:right;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.rule.lit::after{transform:scaleX(1)}
+.tabs{position:relative;z-index:20;display:flex;gap:4px;flex-wrap:wrap;padding-bottom:10px}
+.tabs::before{content:"";position:absolute;inset-inline:0;bottom:0;height:2px;background:rgba(201,209,220,.22)}
+.tabs .bar2{position:absolute;bottom:0;height:3px;border-radius:3px;background:var(--uc,#fff);transition:right .45s cubic-bezier(.2,.8,.2,1),width .45s cubic-bezier(.2,.8,.2,1),background .3s}
+.tabs button{font-family:Thmanyah,Plex,serif;font-weight:900;font-size:clamp(20px,2.6vw,26px);color:#C9D1DC;background:transparent;border:1px solid transparent;padding:7px 16px;border-radius:999px;cursor:pointer;transition:.2s}
+.tabs button:hover{color:var(--c)}
+.tabs button.on{color:var(--c)}
+.tabs button[aria-pressed=true]{color:var(--c)}
+.group{margin:44px 0 0;opacity:0;transform:translateY(30px);transition:opacity .6s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.group.in{opacity:1;transform:none}
+.group h3{display:flex;align-items:center;gap:12px;font-size:24px;margin:0 0 20px;color:var(--c)}
+.group h3::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--c);box-shadow:0 0 12px var(--c)}
+.group h3 small{color:var(--mut);font-size:14px;font-weight:400}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:28px 22px}
+/* about, ask, contact */
+.about{margin-top:110px;display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:start;padding:34px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.035),transparent)}
+.about img{width:96px;height:96px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 3px var(--navy),0 0 0 5px var(--or)}
+.about h2,.ask h2{font-family:Thmanyah,Plex,serif;font-weight:900;font-size:clamp(26px,3.4vw,36px);margin:0 0 10px}
+.about p{margin:0 0 12px;color:#D5DCE6;font-size:17px;line-height:1.9}
+.about .dua{color:var(--sky)}
+.ask{margin-top:28px;padding:34px;border:1px solid var(--line)}
+.ask p{margin:0 0 16px;color:var(--mut)}
+.ask form{display:grid;gap:12px}
+.ask input,.ask textarea{font:16px Plex,sans-serif;color:var(--txt);background:rgba(255,255,255,.04);border:1px solid rgba(201,209,220,.25);border-radius:2px;padding:12px 14px;outline:none;transition:border-color .2s}
+.ask input:focus,.ask textarea:focus{border-color:var(--or)}
+.ask textarea{min-height:120px;resize:vertical}
+.ask button{justify-self:start;font-family:Thmanyah,Plex,serif;font-weight:900;font-size:19px;color:#fff;background:var(--or);border:0;border-radius:2px;padding:10px 28px;cursor:pointer;transition:filter .2s}
+.ask button:hover{filter:brightness(1.1)}
+.contact{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:28px;padding:22px 34px;border:1px solid var(--line)}
+.contact b{font-family:Thmanyah,Plex,serif;font-weight:900;font-size:22px}
+.contact span{color:var(--mut)}
+.contact a{color:var(--sky);font-weight:700;text-decoration:none;direction:ltr}
+.contact a:hover{color:#fff}
+@media (max-width:640px){.about{grid-template-columns:1fr;padding:24px}.ask,.contact{padding:24px}}
+footer{margin-top:90px;border-top:1px solid var(--line);padding:26px 0 40px;color:var(--mut);font-size:13px;text-align:center}
+
+/* «مُنجز»: a pharmacy capsule (visor shows a tick, never a face) beside 2–3 small files, a bubble and one box */
+.hb{min-height:420px}
+.hb-c.mz{height:auto;top:24px;display:flex;flex-direction:column;gap:12px}
+.mz-row{display:flex;align-items:flex-end;gap:6px}
+.mz-me{position:relative;flex:none;width:150px;display:flex;flex-direction:column;align-items:center;padding-top:74px}
+.mz-say{position:absolute;bottom:calc(100% - 66px);inset-inline-start:0;width:250px;margin:0;padding:10px 14px;font-size:14px;line-height:1.65;color:#fff;background:#1C2E4A;border:1px solid rgba(141,180,226,.35);border-radius:14px;z-index:3;transition:opacity .25s}
+.mz-say::after{content:"";position:absolute;bottom:-8px;inset-inline-start:52px;width:14px;height:14px;background:#1C2E4A;border-right:1px solid rgba(141,180,226,.35);border-bottom:1px solid rgba(141,180,226,.35);transform:rotate(45deg)}
+.mz-say.swap{opacity:0}
+.mz-bot{width:140px;height:auto;overflow:visible;display:block}
+.mz-name{font-family:Thmanyah,Plex,serif;font-weight:900;font-size:20px;color:var(--or);margin-top:-4px}
+.mz-b{animation:mzBob 3s ease-in-out infinite}
+@keyframes mzBob{50%{transform:translateY(-7px)}}
+.mz-sh{fill:rgba(0,0,0,.4);transform-box:fill-box;transform-origin:center;animation:mzSh 3s ease-in-out infinite}
+@keyframes mzSh{50%{transform:scaleX(.82);opacity:.6}}
+.mz-wave{transform-box:fill-box;transform-origin:0% 100%;animation:mzWave 4s ease-in-out infinite}
+@keyframes mzWave{0%,55%,100%{transform:rotate(0)}62%{transform:rotate(-16deg)}70%{transform:rotate(8deg)}78%{transform:rotate(-12deg)}86%{transform:rotate(0)}}
+.mz-o{fill:var(--or)}.mz-w{fill:#EEF2F7}.mz-belt{fill:#0A1322}.mz-line{fill:none;stroke:#0A1322;stroke-width:4}.mz-vis{fill:#0A1322}
+.mz-ant{stroke:#0A1322;stroke-width:4;stroke-linecap:round}
+.mz-spark{fill:var(--or);filter:drop-shadow(0 0 8px var(--or));animation:mzSp 1.6s ease-in-out infinite}
+@keyframes mzSp{50%{opacity:.5}}
+.mz-arm{fill:none;stroke:#0A1322;stroke-width:6;stroke-linecap:round}
+.mz-hand{fill:#EEF2F7;stroke:#0A1322;stroke-width:3}
+.mz-tick{fill:none;stroke:#7FD1FF;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 6px #7FD1FF);stroke-dasharray:44;stroke-dashoffset:0;transition:stroke-dashoffset .35s}
+.mz-dots circle{fill:#7FD1FF;opacity:0}
+.mz.busy .mz-tick{stroke-dashoffset:44}
+.mz.busy .mz-dots circle{animation:mzDot .8s ease-in-out infinite}
+.mz.busy .mz-dots circle:nth-child(2){animation-delay:.13s}.mz.busy .mz-dots circle:nth-child(3){animation-delay:.26s}
+.mz.busy .mz-wave{animation:none}
+@keyframes mzDot{0%,100%{opacity:.25}50%{opacity:1}}
+.mz-cup path{fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.mz-files{flex:1;display:flex;justify-content:center;align-items:flex-end;min-height:180px;padding-bottom:26px}
+.mf{position:relative;width:88px;margin:0 -8px;padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer;transform:rotate(var(--r)) translateY(var(--y));transition:transform .3s cubic-bezier(.2,.8,.2,1);animation:mfIn .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d)}
+.mf:hover,.mf:focus-visible{transform:rotate(0) translateY(-10px);z-index:3;outline:none}
+.mf .im{display:block;aspect-ratio:9/16;border-radius:3px;overflow:hidden;background:#EEE5D0;box-shadow:0 0 0 1px rgba(255,255,255,.15),0 14px 26px -10px #000}
+.hb-c.mz .mf img{position:static;left:auto;top:auto;width:100%;height:100%;object-fit:cover;display:block;transform:none;box-shadow:none;aspect-ratio:auto;border-radius:0}
+.mf .gen .t{font-size:11px}.mf .gen svg{width:46%}
+.mf b{position:absolute;left:50%;bottom:-22px;transform:translateX(-50%);white-space:nowrap;font-size:11px;color:#C9D1DC}
+.mf.hit .im{box-shadow:0 0 0 2px var(--cg),0 0 26px var(--cg)}
+.mf.hit b{color:var(--cg);font-weight:700}
+@keyframes mfIn{from{transform:rotate(var(--r)) translateY(26px) scale(.9)}}
+.mz-f{display:flex;gap:8px}
+.mz-f input{flex:1;min-width:0;font:15px Plex,sans-serif;color:var(--txt);background:rgba(255,255,255,.05);border:1px solid rgba(201,209,220,.28);border-radius:999px;padding:10px 16px;outline:none}
+.mz-f input:focus{border-color:var(--or)}
+.mz-f button{font-family:Thmanyah,Plex,serif;font-weight:900;font-size:16px;color:#fff;background:var(--or);border:0;border-radius:999px;padding:6px 20px;cursor:pointer}
+.mz-hint{color:var(--mut);font-size:12.5px;padding-inline-start:6px}
+.mz-hint a{color:var(--sky)}
+@media(max-width:700px){.hb{min-height:0}.hb-c.mz{position:relative;top:auto;left:auto;width:100%;margin-bottom:22px}.mz-me{width:126px;padding-top:84px}.mz-bot{width:118px}.mz-say{width:min(250px,calc(100vw - 60px))}.mf{width:72px}.mz-files{min-height:150px}}
+/* phone: smaller cards, more of them on the screen */
+@media(max-width:640px){.stage{height:400px;margin-top:-40px;margin-bottom:-50px}.fan{bottom:112px}.o{width:84px;left:-42px}.o .card b{font-size:11px}.o.up .card b{transform:translateY(3px) scale(1.4)}.o.up .pic{transform:translateY(-16px) scale(1.1)}.new{font-size:9px;padding:1px 7px;top:6px;inset-inline-start:6px}}
+@media (prefers-reduced-motion:reduce){.mz-b,.mz-sh,.mz-spark,.mz-wave{animation:none}*{transition:none!important}.group{opacity:1;transform:none}}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22260%22%20height%3D%22260%22%20viewBox%3D%220%200%20260%20260%22%20fill%3D%22none%22%20stroke%3D%22%232C4569%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cg%20transform%3D%22translate(40%2044)%20rotate(-30)%22%3E%3Crect%20x%3D%22-22%22%20y%3D%22-9%22%20width%3D%2244%22%20height%3D%2218%22%20rx%3D%229%22%2F%3E%3Cpath%20d%3D%22M0%20-9v18%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(150%2036)%22%3E%3Ccircle%20r%3D%2213%22%2F%3E%3Cpath%20d%3D%22M-9%200h18%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(222%2070)%20rotate(12)%22%3E%3Cpath%20d%3D%22M-12%20-14h24v6h-24zM-10%20-8h20v26a3%203%200%200%201-3%203h-14a3%203%200%200%201-3-3z%22%2F%3E%3Cpath%20d%3D%22M-6%204h12%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(96%20118)%22%3E%3Cpath%20d%3D%22M0%20-16c8%2010%2012%2016%2012%2022a12%2012%200%200%201-24%200c0-6%204-12%2012-22z%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(196%20160)%22%3E%3Ccircle%20cx%3D%22-14%22%20cy%3D%22-6%22%20r%3D%225%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%22-12%22%20r%3D%225%22%2F%3E%3Ccircle%20cx%3D%224%22%20cy%3D%2212%22%20r%3D%225%22%2F%3E%3Cpath%20d%3D%22M-9%20-7l16%20-4M10%20-7l-4%2014M-10%20-2l10%2011%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(36%20170)%22%3E%3Cpath%20d%3D%22M0%2018c-14-10-20-16-20-25a10%2010%200%200%201%2020-4a10%2010%200%200%201%2020%204c0%209-6%2015-20%2025z%22%2F%3E%3Cpath%20d%3D%22M-14%20-2h7l3-6%204%2012%203-6h7%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(128%20222)%22%3E%3Cpath%20d%3D%22M-14%20-16h28a14%2014%200%200%201-28%200zM0%20-2v16M-9%2016h18%22%2F%3E%3Cpath%20d%3D%22M-4%2010c8-4-8-10%200-16c6-4%208%202%204%204%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(236%20236)%20rotate(40)%22%3E%3Crect%20x%3D%22-16%22%20y%3D%22-7%22%20width%3D%2232%22%20height%3D%2214%22%20rx%3D%227%22%2F%3E%3Cpath%20d%3D%22M0%20-7v14%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") 0 0/260px 260px;opacity:.45;pointer-events:none;-webkit-mask-image:radial-gradient(ellipse 75% 70% at 50% 50%,transparent 25%,#000 100%);mask-image:radial-gradient(ellipse 75% 70% at 50% 50%,transparent 25%,#000 100%)}body{position:relative;z-index:0}.hb{position:relative;min-height:340px}.hb-t{position:relative;z-index:2;max-width:560px}.hb-c{position:absolute;left:max(4vw,18px);top:40px;width:min(46vw,420px);height:300px;z-index:1}.hb-c img{position:absolute;left:calc(var(--i)*22%);top:calc(var(--i)*10px);width:34%;aspect-ratio:9/16;object-fit:cover;border-radius:2px;transform:rotate(calc(-12deg + var(--i)*8deg));box-shadow:0 0 0 1px rgba(255,255,255,.15),0 16px 30px -10px #000}@media(max-width:700px){.hb-c{position:relative;left:auto;top:auto;width:100%;height:210px;margin-bottom:10px}.hb-c img{width:26%;left:calc(6% + var(--i)*22%)}}</style>
 </head>
 <body>
-<div id="home">
-  <section class="hero">
-    <div class="wrap">
-      <div>
-        <span class="kick"><i></i>مشكلة وحلها · دكتور جاد</span>
-        <h1>ملفات <em>المنتجات</em></h1>
-        <p class="lead">لكل مشكلة اتكلمنا عنها ملف: <b>منتج مصري وواحد عالمي لكل خطوة</b>، وإمتى تستخدمه وإزاي. اختار مشكلتك، وقلّب الملف صفحة صفحة.</p>
-        <ul class="stats" id="stats"></ul>
-        <a class="btn" href="#files">اختار مشكلتك
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+<div class="bar"><div class="wrap"><div class="me"><img src="img/dr-jad.webp" alt="">دكتور جاد</div><small>منتجات كل فيديو في مكان واحد</small></div></div>
+<header class="wrap hero hb"><div class="hb-c mz" id="mz">
+    <div class="mz-row">
+      <div class="mz-me">
+        <p class="mz-say" id="mzSay">اسألني! اكتبلي مشكلتك وهساعدك تلاقي الملف.</p>
+        <svg class="mz-bot" viewBox="0 0 200 200" aria-hidden="true">
+      <ellipse class="mz-sh" cx="100" cy="190" rx="40" ry="6"/>
+      <g class="mz-b">
+        <path class="mz-ant" d="M100 30 V15"/><circle class="mz-spark" cx="100" cy="11" r="7"/>
+        <g class="mz-wave"><path class="mz-arm" d="M148 104 q20 -6 22 -30"/><circle class="mz-hand" cx="170" cy="70" r="7"/></g>
+        <path class="mz-arm" d="M52 108 q-18 12 -12 32"/><circle class="mz-hand" cx="40" cy="142" r="7"/>
+        <rect class="mz-o" x="52" y="30" width="96" height="140" rx="48"/>
+        <path class="mz-w" d="M52 104 V78 A48 48 0 0 1 148 78 V104 Z"/>
+        <rect class="mz-belt" x="52" y="100" width="96" height="9"/>
+        <rect class="mz-line" x="52" y="30" width="96" height="140" rx="48"/>
+        <rect class="mz-vis" x="64" y="50" width="72" height="40" rx="20"/>
+        <path class="mz-tick" d="M84 70l9 9 19-19"/>
+        <g class="mz-dots"><circle cx="86" cy="70" r="4"/><circle cx="100" cy="70" r="4"/><circle cx="114" cy="70" r="4"/></g>
+        <g class="mz-cup" transform="translate(100 140)"><path d="M-11 -10h22a11 11 0 0 1-22 0z"/><path d="M0 1v9M-7 10h14"/><path d="M-3 6c7-3-6-8 0-13c5-3 7 2 3 3"/></g>
+      </g>
+    </svg>
+        <b class="mz-name">مُنجز</b>
       </div>
-      <div class="art" aria-hidden="true">
-        <svg viewBox="0 0 320 270">
-          <ellipse cx="160" cy="256" rx="130" ry="10" fill="#00000040"/>
-          <g class="float">
-          <g stroke="#0A0F15" stroke-width="4" stroke-linejoin="round">
-            <path d="M34 98h72l12 14h158v130H34z" fill="#2F5F8F"/>
-            <path d="M48 82h72l12 14h140v130H48z" fill="#D2693A" transform="rotate(-5 160 160)"/>
-            <rect x="76" y="58" width="160" height="164" rx="8" fill="#FFFDF8" transform="rotate(5 160 140)"/>
-          </g>
-          <g transform="rotate(5 160 140)">
-            <rect x="98" y="82" width="64" height="10" rx="5" fill="#D2693A"/>
-            <rect x="98" y="104" width="116" height="7" rx="3.5" fill="#CBBFAA"/>
-            <rect x="98" y="119" width="96" height="7" rx="3.5" fill="#CBBFAA"/>
-            <rect x="98" y="140" width="48" height="58" rx="7" fill="#D9E6EF" stroke="#0A0F15" stroke-width="3"/>
-            <rect x="158" y="140" width="48" height="58" rx="7" fill="#F2D6C7" stroke="#0A0F15" stroke-width="3"/>
-            <path d="M113 151h18v36h-18z" fill="#FFFDF8" stroke="#0A0F15" stroke-width="2.5"/>
-            <path d="M174 160h14l2 27h-18z" fill="#FFFDF8" stroke="#0A0F15" stroke-width="2.5"/>
-          </g>
-          </g>
-          <g transform="translate(250 64)">
-            <circle r="56" fill="none" stroke="#D2693A" stroke-width="4.2"/>
-            <clipPath id="ph"><circle r="48"/></clipPath>
-            <image href="img/dr-jad.webp" x="-48" y="-48" width="96" height="96" clip-path="url(#ph)" preserveAspectRatio="xMidYMid slice"/>
-            <path d="M-58 -54 L-54 -43 L-43 -39 L-54 -35 L-58 -24 L-62 -35 L-73 -39 L-62 -43Z" fill="#FFFFFF" stroke="#D2693A" stroke-width="2.5" stroke-linejoin="round"/>
-          </g>
-        </svg>
-      </div>
+      <div class="mz-files" id="mzFiles"></div>
     </div>
-  </section>
-
-  <div class="bar" id="files">
-    <div class="wrap">
-      <div class="chips" id="chips" role="group" aria-label="الأقسام"></div>
-      <label class="search"><span class="vh">دوّر على مشكلة</span>
-        <input id="q" type="search" placeholder="دوّر: حبوب، شعر، ركبة…" autocomplete="off">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"/><path d="M16 16l5 5"/></svg>
-      </label>
+    <form class="mz-f" id="mzF" autocomplete="off"><input id="mzQ" placeholder="اكتب مشكلتك… مثلًا: شعري بيقع" maxlength="80" aria-label="اكتب مشكلتك"><button type="submit" aria-label="دوّر">دوّر</button></form>
+    <small class="mz-hint">لو مش ظاهر، تقدر تدوّر في الملفات كلها تحت بنفسك.</small>
+  </div><div class="hb-t"><span class="eyebrow"><i></i>ملفات المنتجات</span><h1>قائمة <em>الملفات</em></h1><p class="lead">كل فيديو ليه ملف بالمنتجات اللي اتكلمنا عنها. دوس على الكفر يفتحلك الملف.</p></div></header>
+<main class="wrap">
+  <div class="h2"><h2>الأحدث</h2><span class="count">اسحب يمين وشمال</span></div>
+  <div class="stage" id="s1"><button class="arw r" aria-label="اللي قبله">→</button><div class="fan"></div><button class="arw l" aria-label="اللي بعده">←</button></div>
+  <div class="rule" id="rule"></div>
+  <div class="h2"><h2>كل الملفات</h2><nav class="tabs" id="tabs" aria-label="الفئات"></nav></div>
+  <div class="stage" id="s2"><button class="arw r" aria-label="اللي قبله">→</button><div class="fan"></div><button class="arw l" aria-label="اللي بعده">←</button></div>
+</main>
+<section class="wrap">
+  <div class="about">
+    <img src="img/dr-jad.webp" alt="دكتور جاد">
+    <div>
+      <h2>عن دكتور جاد</h2>
+      <p>صيدلي وصانع محتوى، بقدّم معلومات تفيد الناس وتسهّل عليهم فهم جسمهم، بشرح مبسّط وبشكل ممتع. هدفي إن الناس تعيش بصحة أفضل، ويفهموا جسمهم بيشتغل إزاي.</p>
+      <p class="dua">ورجائي إنكم تدعولي بالخير، وتدعوا لوالديّ بالرحمة والمغفرة.</p>
     </div>
   </div>
-
-  <main class="wrap sec">
-    <svg class="pulse" viewBox="0 0 1000 34" preserveAspectRatio="none" aria-hidden="true"><path d="M0 17H470l10 0 9-12 11 24 9-17 7 5H1000" fill="none" stroke="var(--ink)" stroke-width="3" vector-effect="non-scaling-stroke"/><path d="M470 17l10 0 9-12 11 24 9-17 7 5" fill="none" stroke="#D2693A" stroke-width="4" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>
-    <h2 id="gt">كل الملفات</h2>
-    <p class="sub" id="gs"></p>
-    <div class="grid" id="grid"></div>
-  </main>
-  <footer><div class="wrap"><span><b>للتوعية</b>، ومش بديل عن دكتورك.</span><span>اسأل الصيدلي قبل الشرا، والأسعار والعبوات ممكن تختلف.</span></div></footer>
-</div>
-
-<div id="reader">
-  <div class="rtop"><div class="wrap">
-    <a class="btn ghost" href="#files" id="back">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>كل الملفات</a>
-    <h2><span id="rt"></span><span class="tagc" id="rc"></span></h2>
-    <button class="btn" type="button" id="copy">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>انسخ لينك الملف</button>
-    <span class="copied" id="cmsg" aria-live="polite"></span>
-  </div></div>
-
-  <div class="stage"><div class="book" id="book"><img class="page" id="page" alt=""></div></div>
-  <div class="dock" id="dock">
-    <button class="btn" id="prevP" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg><span>اللي قبلها</span></button>
-    <div class="mid"><div class="count" id="count" aria-live="polite"></div><div class="dots" id="dots"></div></div>
-    <button class="btn" id="nextP" type="button"><span>الصفحة الجاية</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+  <div class="ask" id="ask">
+    <h2>اسألني</h2>
+    <p>عندك سؤال عن مشكلة في جسمك أو عن منتج؟ اكتبه هنا، وممكن يبقى موضوع فيديو جاي.</p>
+    <form id="askf">
+      <input name="n" placeholder="اسمك (اختياري)" maxlength="60">
+      <textarea name="q" placeholder="سؤالك…" required maxlength="1500"></textarea>
+      <button type="submit">ابعت السؤال</button>
+      <small id="askn" style="color:var(--mut)" hidden>لو برنامج الإيميل ما فتحش، ابعت سؤالك على: dr.jad.official@gmail.com</small>
+    </form>
   </div>
-  <p class="hint" id="hint"><span>تقدر كمان تسحب الصفحة بصباعك علشان تقلّب. </span><a class="big" id="full" href="#" target="_blank" rel="noopener">افتح الصفحة لوحدها</a></p>
-  <div class="next" id="nav"></div>
-</div>
-
+  <div class="contact"><b>للتواصل</b><span>للشغل والتعاون:</span><a href="mailto:dr.jad.official@gmail.com">dr.jad.official@gmail.com</a></div>
+</section>
+<footer>© 2026 دكتور جاد. جميع الحقوق محفوظة.</footer>
+<script src="core.js"></script>
 <script>
-{
-const CATS = {
-  all: { t: 'الكل', c: 'var(--navy)' },
-  skin: { t: 'البشرة', c: 'var(--skin)' },
-  hair: { t: 'الشعر', c: 'var(--hair)' },
-  smell: { t: 'الريحة', c: 'var(--smell)' },
-  body: { t: 'الجسم والمفاصل', c: 'var(--body)' }
-};
-const FILES = [
-  { id: "constipation", t: "علاج الإمساك", c: "body", n: 2, k: "امساك ملين لاكتيولوز دوفالاك موفيكول ماكروجول ألياف سيليوم قولون", isNew: true },
-  { id: "heel", t: "علاج تشقق الكعب", c: "skin", n: 2, k: "كعب شقوق رجل قدم يوريا 25 حجر خفاف", isNew: true },
-  { id: 'oily-skin', t: 'روتين البشرة الدهنية', c: 'skin', n: 4, k: 'زيوت لمعة حبوب نياسيناميد سالسليك بنزويل صن سكرين جل', isNew: true },
-  { id: 'normal-skin', t: 'روتين البشرة العادية', c: 'skin', n: 3, k: 'غسول مرطب صن سكرين فيتامين سي', isNew: true },
-  { id: 'goose', t: 'علاج جلد الوزة', c: 'skin', n: 2, k: 'حبوب الدراع خشونة', isNew: true },
-  { id: 'forehead', t: 'علاج حبوب الجبهة', c: 'skin', n: 2, k: 'حبوب فطريات' },
-  { id: 'pores', t: 'علاج مسام الوجه', c: 'skin', n: 2, k: 'مسام واسعة' },
-  { id: 'blackheads', t: 'علاج الرؤوس السوداء', c: 'skin', n: 1, k: 'رؤوس سودا انف سالسليك' },
-  { id: 'halat', t: 'علاج الهالات', c: 'skin', n: 2, k: 'هالات سودا تحت العين' },
-  { id: 'baldness', t: 'علاج الصلع الوراثي', c: 'hair', n: 2, k: 'شعر تساقط صلع' },
-  { id: 'dandruff', t: 'علاج القشرة', c: 'hair', n: 2, k: 'شعر قشرة شامبو' },
-  { id: 'sweat', t: 'مزيلات آمنة للباط', c: 'smell', n: 2, k: 'عرق ريحة مزيل' },
-  { id: 'breath', t: 'علاج ريحة البق', c: 'smell', n: 2, k: 'فم نفس ريحة البؤ' },
-  { id: 'knee', t: 'علاج الركبة', c: 'body', n: 2, k: 'ركبة مفاصل خشونة' },
-  { id: 'disc', t: 'علاج الانزلاق الغضروفي', c: 'body', n: 2, k: 'ضهر انزلاق غضروف' },
-  { id: 'piles', t: 'علاج البواسير', c: 'body', n: 2, k: 'بواسير' }
-];
-const $ = s => document.querySelector(s);
-const norm = s => s.replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').toLowerCase();
-const pages = n => n === 1 ? 'صفحة واحدة' : n === 2 ? 'صفحتين' : n + ' صفحات';
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-let cat = 'all';
-try { cat = sessionStorage.getItem('cat') || 'all'; } catch (e) {}
-if (!CATS[cat]) cat = 'all';
-
-$('#stats').innerHTML = `<li><b>${FILES.length}</b>ملف</li><li><b>${Object.keys(CATS).length - 1}</b>أقسام</li><li><b>${FILES.reduce((a, f) => a + f.n, 0)}</b>صفحة</li>`;
-const count = k => k === 'all' ? FILES.length : FILES.filter(f => f.c === k).length;
-$('#chips').innerHTML = Object.entries(CATS).map(([k, v]) =>
-  `<button class="chip" type="button" data-c="${k}" style="--c:${v.c}" aria-pressed="${k === cat}">${k === 'all' ? '' : '<span class="sw"></span>'}${v.t}<span class="n">${count(k)}</span></button>`).join('');
-
-function draw() {
-  const q = norm($('#q').value.trim());
-  const list = FILES.filter(f => (cat === 'all' || f.c === cat) && (!q || norm(f.t + ' ' + f.k + ' ' + CATS[f.c].t).includes(q)));
-  $('#gt').textContent = cat === 'all' ? 'كل الملفات' : 'ملفات ' + CATS[cat].t;
-  $('#gs').textContent = list.length ? `${list.length} ${list.length > 10 || list.length < 3 ? 'ملف' : 'ملفات'} · دوس على أي ملف وقلّبه` : '';
-  $('#grid').innerHTML = list.length ? list.map(f => `
-    <a class="folder" href="#${f.id}" style="--c:${CATS[f.c].c}">
-      <span class="tab">${CATS[f.c].t}</span>
-      <div class="body">
-        ${f.isNew ? '<span class="new">جديد</span>' : ''}
-        <div class="peek">${f.n > 1 ? `<img class="p2" src="img/${f.id}-2.webp" alt="" loading="lazy">` : ''}<img src="img/${f.id}-1.webp" alt="" loading="lazy"></div>
-        <div class="meta"><h3>${f.t}</h3><p>${pages(f.n)} · مصري وعالمي</p>
-          <span class="btn open">افتح الملف
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></span></div>
-      </div>
-    </a>`).join('') : '<div class="empty"><b>مالقيتش ملف بالاسم ده.</b><br>جرّب كلمة تانية، أو اكتبلي في الكومنتس المشكلة اللي عايز ملفها.</div>';
-}
-
-$('#chips').addEventListener('click', e => {
-  const b = e.target.closest('.chip'); if (!b) return;
-  cat = b.dataset.c; try { sessionStorage.setItem('cat', cat); } catch (er) {}
-  document.querySelectorAll('.chip').forEach(x => x.setAttribute('aria-pressed', x === b));
-  draw();
-});
-$('#q').addEventListener('input', draw);
-
-/* reader: a flip book */
-let cur = null, p = 0, busy = false;
-const img = $('#page'), book = $('#book');
-function show(i) {
-  img.src = `img/${cur.id}-${i + 1}.webp`;
-  img.alt = `${cur.t}، صفحة ${i + 1} من ${cur.n}`;
-  $('#full').href = img.src;
-  $('#count').textContent = cur.n > 1 ? `صفحة ${i + 1} من ${cur.n}` : 'صفحة واحدة';
-  $('#prevP').disabled = i === 0; $('#nextP').disabled = i === cur.n - 1;
-  document.querySelectorAll('.dot').forEach((d, k) => d.setAttribute('aria-current', k === i));
-  if (i + 1 < cur.n) { const pre = new Image(); pre.src = `img/${cur.id}-${i + 2}.webp`; }
-}
-async function go(i) {
-  if (!cur || busy || i < 0 || i >= cur.n || i === p) return;
-  const fwd = i > p; p = i;
-  if (book.getBoundingClientRect().top < 0) window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
-  if (reduce || !img.animate) { show(i); return; }
-  busy = true;
-  book.classList.toggle('flipback', !fwd);
-  const a = fwd ? -90 : 90;
-  try {
-    await img.animate([{ transform: 'rotateY(0deg)' }, { transform: `rotateY(${a}deg)` }], { duration: 230, easing: 'cubic-bezier(.5,0,.9,.6)' }).finished;
-    show(i);
-    await img.decode().catch(() => {});
-    await img.animate([{ transform: `rotateY(${-a}deg)` }, { transform: 'rotateY(0deg)' }], { duration: 260, easing: 'cubic-bezier(.1,.5,.4,1)' }).finished;
-  } finally { busy = false; }
-}
-$('#nextP').addEventListener('click', () => go(p + 1));
-$('#prevP').addEventListener('click', () => go(p - 1));
-$('#dots').addEventListener('click', e => { const d = e.target.closest('.dot'); if (d) go(+d.dataset.i); });
-let sx = null;
-book.addEventListener('pointerdown', e => { sx = e.clientX; });
-book.addEventListener('pointerup', e => { if (sx === null) return; const dx = e.clientX - sx; sx = null; if (Math.abs(dx) > 40) go(dx > 0 ? p + 1 : p - 1); });
-book.addEventListener('pointercancel', () => { sx = null; });
-document.addEventListener('keydown', e => {
-  if (!cur) return;
-  if (e.key === 'ArrowLeft') go(p + 1);
-  if (e.key === 'ArrowRight') go(p - 1);
-});
-
-function route() {
-  const id = location.hash.slice(1);
-  const i = FILES.findIndex(f => f.id === id);
-  if (i < 0) {
-    cur = null; document.body.classList.remove('read'); document.title = 'ملفات المنتجات · دكتور جاد';
-    if (id === 'files') requestAnimationFrame(() => $('#files').scrollIntoView());
-    return;
+const { FILES, ICON, show } = JAD;
+const NAME = { heel: "كعب القدم", constipation: "الإمساك", "oily-skin": "البشرة الدهنية", "normal-skin": "البشرة العادية", goose: "جلد الوزة", forehead: "حبوب الجبهة", pores: "مسام الوش", blackheads: "الرؤوس السودا", halat: "الهالات", baldness: "الصلع الوراثي", dandruff: "قشرة الشعر", sweat: "ريحة العرق", breath: "ريحة البق", knee: "الركبة", disc: "ألم الضهر", piles: "البواسير" };
+// the two words of a cover, the second in orange (our cover rule)
+const TITLE = { forehead: ["حبوب", "الجبهة!"], pores: ["مسام", "الوش!"], blackheads: ["الرؤوس", "السودا!"], halat: ["الهالات", "السودا!"], baldness: ["الصلع", "الوراثي!"], dandruff: ["قشرة", "الشعر!"], breath: ["ريحة", "البق!"], knee: ["وجع", "الركبة!"], disc: ["ألم", "الضهر!"], piles: ["البواسير", "!"] };
+const COVER = new Set(["heel", "constipation", "goose", "oily-skin", "normal-skin", "sweat", "pores", "forehead", "knee", "piles", "baldness", "disc", "breath", "blackheads", "halat", "dandruff"]);
+const G = { skin: { t: "البشرة", c: "#FFB627" }, hair: { t: "الشعر", c: "#FF4D7D" }, body: { t: "الجسم", c: "#22D37F" }, smell: { t: "النظافة", c: "#3FA9FF" } };
+const pic = (f) => COVER.has(f.id) ? `<img src="img/covers-s/${f.id}.webp" alt="${NAME[f.id]}" width="360" height="640" decoding="async" draggable="false">`
+  : `<span class="gen"><span class="t">${TITLE[f.id][0]} <span>${TITLE[f.id][1]}</span></span>${ICON[f.c]}</span>`;
+const card = (f) => `<button class="card" data-id="${f.id}" style="--cg:${G[f.c].c}"><span class="pic">${f.isNew ? '<span class="new">جديد</span>' : ""}${pic(f)}</span><b>${NAME[f.id]}</b><span class="tag">${G[f.c].t}</span></button>`;
+// his note 2026-12-17: the cards sit on almost one line that bends up gently into a low arch (not a steep wheel), and a swipe
+// throws them: they glide on with the speed of the finger, slow down by themselves and settle on the nearest card, smooth at the
+// screen's frame rate (one requestAnimationFrame loop, transforms only, no CSS transitions on the cards)
+function Fan(stage, list, onMove) {
+  const fan = stage.querySelector(".fan"), small = matchMedia("(max-width:640px)").matches, SP = small ? 60 : 80, GAP = small ? 14 : 20, ARC = small ? 2.6 : 3.4, TILT = 1.8;
+  let last = -1, items = [], n = 0, m = 0, pos = 0, vel = 0, target = null, drag = null, start = 0, moved = 0, files = [], loop = 0, upI = -1, samples = [];
+  const cl = (v, a, b) => Math.max(a, Math.min(b, v));
+  function place() {
+    const mid = cl(Math.round(pos), 0, n - 1);
+    for (let i = 0; i < n; i++) {
+      const el = items[i], d = i - pos, ad = Math.abs(d), side = cl(d, -1, 1);
+      if (ad > 7) { if (el._h !== 1) { el.style.opacity = "0"; el._h = 1; } continue; }
+      el._h = 0;
+      const x = -(d * SP + GAP * side), y = ARC * d * d;
+      el.style.transform = "translate3d(" + x.toFixed(1) + "px," + y.toFixed(1) + "px,0) rotate(" + (-d * TILT).toFixed(2) + "deg)";
+      el.style.zIndex = 200 - Math.round(ad * 10);
+      el.style.opacity = cl(5.5 - ad, 0, 1).toFixed(2);
+      el.style.setProperty("--dk", Math.min(0.72, ad * 0.2).toFixed(2));
+    }
+    if (mid !== upI) { if (items[upI]) items[upI].classList.remove("up"); if (items[mid]) items[mid].classList.add("up"); upI = mid; }
+    if (mid % m !== last) { last = mid % m; onMove && onMove(files[last]); }
   }
-  cur = FILES[i]; p = 0;
-  document.body.classList.add('read');
-  document.title = cur.t + ' · دكتور جاد';
-  $('#rt').textContent = cur.t;
-  const rc = $('#rc'); rc.textContent = CATS[cur.c].t; rc.style.setProperty('--c', CATS[cur.c].c);
-  $('#cmsg').textContent = '';
-  $('#dots').innerHTML = cur.n > 1 ? Array.from({ length: cur.n }, (_, k) => `<button class="dot" type="button" data-i="${k}" aria-label="صفحة ${k + 1}"></button>`).join('') : '';
-  $('#hint').firstChild.style.display = cur.n > 1 ? '' : 'none';
-  $('#dock').style.display = cur.n > 1 ? '' : 'none';
-  show(0);
-  const prev = FILES[i - 1], next = FILES[i + 1];
-  const arrowR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>';
-  const arrowL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>';
-  $('#nav').innerHTML = (prev ? `<a class="btn ghost" href="#${prev.id}">${arrowR}${prev.t}</a>` : '') + (next ? `<a class="btn" href="#${next.id}">الملف اللي بعده: ${next.t}${arrowL}</a>` : '');
-  requestAnimationFrame(() => window.scrollTo(0, 0));
+  // the glide: free while fast, then a soft spring onto the nearest card
+  let tPrev = 0;
+  function tick(now) {
+    const dt = tPrev ? Math.min(0.04, (now - tPrev) / 1000) : 1 / 60; tPrev = now;
+    if (target === null) {
+      vel *= Math.exp(-dt / 0.32); pos += vel * dt;
+      if (pos < 0 || pos > n - 1 || Math.abs(vel) < 2.2) target = cl(Math.round(pos + vel * 0.12), 0, n - 1);
+    }
+    if (target !== null) {
+      const k = 150, c = 2 * Math.sqrt(k); vel += (k * (target - pos) - c * vel) * dt; pos += vel * dt;
+      if (Math.abs(target - pos) < 0.002 && Math.abs(vel) < 0.02) { pos = target; vel = 0; target = null; place(); loop = 0; tPrev = 0; return; }
+    }
+    place(); loop = requestAnimationFrame(tick);
+  }
+  const run = () => { if (!loop) { tPrev = 0; loop = requestAnimationFrame(tick); } };
+  const stop = () => { if (loop) cancelAnimationFrame(loop); loop = 0; tPrev = 0; };
+  function set(l, at = 0) {
+    stop(); files = l; m = l.length; last = -1; n = l.length; upI = -1; vel = 0; target = null;
+    pos = at;
+    fan.innerHTML = l.map((f) => '<div class="o">' + card(f) + "</div>").join("");
+    items = [...fan.children];
+    place();
+  }
+  const go = (k) => { target = cl(Math.round(target === null ? pos : target) + k, 0, n - 1); run(); };
+  stage.querySelector(".arw.l").onclick = () => go(1);
+  stage.querySelector(".arw.r").onclick = () => go(-1);
+  let raf = 0;
+  stage.addEventListener("pointerdown", (e) => { if (e.target.closest(".arw")) return; stop(); vel = 0; target = null; drag = e.clientX; start = pos; moved = 0; samples = [[e.timeStamp, pos]]; });
+  stage.addEventListener("pointermove", (e) => {
+    if (drag === null) return; const dx = e.clientX - drag; moved = Math.max(moved, Math.abs(dx));
+    if (moved > 4) {
+      stage.setPointerCapture(e.pointerId);
+      let p = start + dx / SP; // the cards follow the finger one to one
+      if (p < 0) p = p / (1 - p * 2.5); if (p > n - 1) p = n - 1 + (p - n + 1) / (1 + (p - n + 1) * 2.5); // soft resistance past the ends
+      pos = p; samples.push([e.timeStamp, pos]); while (samples.length > 2 && e.timeStamp - samples[0][0] > 90) samples.shift();
+      if (!raf) raf = requestAnimationFrame(() => { raf = 0; place(); });
+    }
+  });
+  const end = (e) => {
+    if (drag === null) return; drag = null; if (raf) { cancelAnimationFrame(raf); raf = 0; }
+    if (moved < 6) {
+      const c = e.target.closest(".card");
+      if (c) { const i = items.findIndex((x) => x.contains(c)), d = i - pos;
+        // a side card comes to the middle first, then opens
+        if (Math.abs(d) < 0.5) show(c.dataset.id); else { target = cl(Math.round(pos + d), 0, n - 1); run(); setTimeout(() => show(c.dataset.id), 520); } }
+      else { target = cl(Math.round(pos), 0, n - 1); run(); }
+      return;
+    }
+    const a0 = samples[0], a1 = samples[samples.length - 1], span = (a1[0] - a0[0]) / 1000;
+    vel = span > 0.008 ? cl((a1[1] - a0[1]) / span, -40, 40) : 0; target = null; run();
+  };
+  stage.addEventListener("pointerup", end); stage.addEventListener("pointercancel", end);
+  return { set, go };
 }
-$('#copy').addEventListener('click', async () => {
-  try { await navigator.clipboard.writeText(location.href); $('#cmsg').textContent = 'اتنسخ ✓'; }
-  catch (e) { $('#cmsg').textContent = 'انسخه من فوق'; }
-});
-window.addEventListener('hashchange', route);
-draw(); route();
-}
+const NEW = FILES.filter((f) => f.isNew).sort((a, b) => a.isNew - b.isNew);
+Fan(document.getElementById("s1"), NEW).set(NEW, 0);
+// all files: groups in a row; the middle card's group lights its word above and the line; other groups' cards dim.
+// Picking a word shows only its cards (tap again to show all).
+const tabs = document.getElementById("tabs"), rule = document.getElementById("rule");
+tabs.innerHTML = `<button data-c="all" style="--c:#FFFFFF" aria-pressed="true">الكل</button>` + Object.entries(G).map(([k, g]) => `<button data-c="${k}" style="--c:${g.c}" aria-pressed="false">${g.t}</button>`).join("") + `<i class="bar2"></i>`;
+const bar2 = tabs.querySelector(".bar2");
+const ALL = Object.keys(G).flatMap((k) => FILES.filter((f) => f.c === k));
+let pick = null;
+// the word of the group in the middle lights up, and the underline slides under it
+const light = (f) => { const k = pick || f.c; let on;
+  tabs.querySelectorAll("button").forEach((b) => { const it = b.dataset.c === k; b.classList.toggle("on", it); b.setAttribute("aria-pressed", b.dataset.c === (pick || "all")); if (it) on = b; });
+  const tr = tabs.getBoundingClientRect(), br = on.getBoundingClientRect();
+  bar2.style.right = (tr.right - br.right + 12) + "px"; bar2.style.width = (br.width - 24) + "px"; bar2.style.setProperty("--uc", G[k].c);
+  rule.classList.add("lit"); rule.style.setProperty("--lc", G[k].c); };
+const all = Fan(document.getElementById("s2"), ALL, light);
+all.set(ALL, 0);
+tabs.onclick = (e) => { const b = e.target.closest("button"); if (!b) return; pick = b.dataset.c === "all" ? null : b.dataset.c;
+  all.set(pick ? FILES.filter((f) => f.c === pick) : ALL, 0); };
+addEventListener("keydown", (e) => { if (e.key === "ArrowLeft") all.go(1); if (e.key === "ArrowRight") all.go(-1); });
+// «مُنجز» knows what is inside every file: the problem it answers (in people's words), the active ingredients and the products in
+// its PDF (taken from the files themselves, 2026-12-17). He reads the visitor's words, scores each file and says why he chose it.
+(() => {
+  const KB = {
+    heel: { p: "كعب كعبي مشقق تشقق شقوق رجلي قدم قدمي ناشف خشن جلد الرجل", i: "يوريا 25 مقشر", pr: "Eucerin UreaRepair Foot Eveline Revitalum Feetcalm يوسيرين ايفلين فيتكالم", why: "كريمات يوريا للكعب المشقق" },
+    constipation: { p: "امساك ممسوك مش بدخل الحمام حمام ناشف براز ناشف بطني منفوخه انتفاخ قولون", i: "الياف ملين لاكتولوز", pr: "Fybogel Colomucil Duphalac Movicol فيبوجيل كولوميوسيل دوفالاك موفيكول", why: "ألياف وملينات آمنة للإمساك" },
+    "oily-skin": { p: "بشره دهنيه دهني زيوت لمعه بتلمع وشي بيلمع حبوب حب الشباب روتين", i: "بنزويل بيروكسيد نياسيناميد زنك سالسليك غسول رغوي واقي شمس جل", pr: "Benzac CeraVe Blemish Foaming COSRX Ordinary Niacinamide Neutrogena Eucerin Oil Control بنزاك سيرافي اوردينري", why: "روتين كامل للبشرة الدهنية: غسول، سيرم، مرطب جل وواقي شمس" },
+    "normal-skin": { p: "بشره عاديه روتين ترطيب نضاره بشرتي عاديه اهتمام بالبشره", i: "غسول مرطب فيتامين سي هيالورونيك واقي شمس", pr: "CeraVe Hydrating Soralone Vichy LiftActiv Starville Vitamin C La Roche-Posay Anthelios Eva Sun سيرافي فيشي ستارفيل", why: "روتين يومي بسيط للبشرة العادية" },
+    goose: { p: "جلد الوزه حبوب صغيره خشنه في الدراع دراعي الفخد ملمس خشن نقط حمرا تقرن", i: "يوريا 10 سالسليك مقشر", pr: "CeraVe SA Smoothing Urepar Hepta Carbamide Urelia سيرافي يوريبار", why: "كريمات يوريا وسالسليك تنعّم جلد الوزة" },
+    forehead: { p: "حبوب الجبهه جبهتي حبوب صغيره بتهرش حبوب فطريه فطريات البشره حبوب متشابهه", i: "كيتوكونازول شامبو على الوش واقي شمس مطفي", pr: "Nizoral Nizapex Bobai Anthelios نيزورال نيزابكس", why: "شامبو مضاد للفطريات يتحط على الجبهة وواقي شمس خفيف" },
+    pores: { p: "مسام واسعه مسامي باينه مسام الوش مسام الانف بشره مسامها كبيره", i: "نياسيناميد ريتينول سالسليك تونر واقي شمس", pr: "Retinol B3 Effaclar Neutrogena Niacinamide Starville Sebio Bobai لاروش", why: "نياسيناميد وريتينول وتونر سالسليك يضيّقوا شكل المسام" },
+    blackheads: { p: "رووس سودا نقط سودا في الانف مناخيري انفي مسام مسدوده بلاك هيدز", i: "سالسليك ادابالين ماسك طين فحم", pr: "Differin Adagel Adapalene CeraVe SA Starville Bobana Charcoal Clay ديفرين اداجيل", why: "غسول سالسليك وأدابالين وماسك طين" },
+    halat: { p: "هالات سواد تحت العين عيني سودا تحت عيني ارهاق سهر", i: "فيتامين سي ازيليك نياسيناميد كافيين للعين", pr: "Skinoren Azeclear Mela B3 Vichy LiftActiv Starville Sensibio Eye Bionnex Caffeine سكينورين", why: "فيتامين سي، أزيليك، نياسيناميد وكريم كافيين للعين" },
+    baldness: { p: "شعري بيقع تساقط الشعر صلع وراثي فراغات انحسار المقدمه خفه الشعر الشعر بيخف", i: "مينوكسيديل 5 2 فوم", pr: "Minoxidil Regaine Hair Plus AIG مينوكسيديل ريجين", why: "مينوكسيديل ٢٪ و٥٪، فوم أو محلول" },
+    dandruff: { p: "قشره الشعر قشر ابيض هرش فروه الراس راسي بتاكلني فطريات الراس", i: "كيتوكونازول بيروكتون اولامين سيلينيوم سالسليك شامبو", pr: "Nizoral Nizapex Vichy Dercos Uriage DS Alpecin Dermedic Mr Beard Anivagene نيزورال ديركوس", why: "شامبوهات كيتوكونازول وبيروكتون وسيلينيوم" },
+    sweat: { p: "ريحه العرق عرق كتير باطي تحت الباط مزيل عرق ريحه الجسم", i: "مزيل امن رول اون 48 72 ساعه", pr: "Vichy Beesline Stress Resist Super Dry فيشي بيزلين", why: "مزيلات آمنة من فيشي وبيزلين حسب نوعك" },
+    breath: { p: "ريحه الفم ريحه البق ريحه النفس بقي ريحته لساني ابيض", i: "غسول فم من غير كحول زنك خيط اسنان منظف لسان معجون", pr: "Listerine Signal Haleine Close Up Oral-B Floss Fuchs Tongue Scraper ليسترين سيجنال", why: "غسول فم من غير كحول، معجون بالزنك، خيط ومنظف لسان" },
+    knee: { p: "الركبه ركبتي بتوجعني وجع الركبه خشونه المفاصل مفصل طقطقه", i: "مسكن موضعي جل ديكلوفيناك كولاجين", pr: "Voltaren Emulgel Declophen Jointace Collagen Flexeta فولتارين ديكلوفين", why: "جل مسكن للركبة ومكملات كولاجين" },
+    disc: { p: "الضهر ضهري بيوجعني انزلاق غضروفي ديسك عرق النسا تنميل الرجل وجع اسفل الضهر", i: "جل ديكلوفيناك فيتامين ب للاعصاب", pr: "Voltaren Declophen Neurobion Milga Allzyme فولتارين نيوروبيون ميلجا", why: "جل مسكن وفيتامين ب للأعصاب" },
+    piles: { p: "بواسير البواسير دم مع الحمام نزيف شرج وجع وانا بقعد حكه", i: "مرهم لبوس", pr: "Faktu Sediproct Glycerotone فاكتو سيديبروكت", why: "مراهم ولبوس للبواسير" },
+  };
+  const norm = (t) => t.replace(/[ً-ْـ]/g, "").replace(/[أإآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي").replace(/ؤ/g, "و").replace(/ئ/g, "ي").toLowerCase();
+  const STOP = new Set("عندي في من انا بس علي على ايه اعمل علاج عايز عاوز محتاج ازاي الحل مشكله و او حاجه جدا اوي بقالي بيجيلي عندى لو هو هي ده دي اللي عن مع كل يا يعني بيحصل لي ليا شويه كتير دايما".split(" "));
+  // light stemming: drop the article and the possessive endings so «شعري»، «الشعر»، «شعرك» meet
+  const stem = (w) => { w = w.replace(/^(وال|بال|فال|كال|ال|لل)/, ""); if (w.length > 3) w = w.replace(/(ات|ين|ون|ها|هم|نا|كم)$/, ""); if (w.length > 3) w = w.replace(/[يكه]$/, ""); return w; };
+  const toks = (t) => norm(t).split(/[^ء-يa-z0-9]+/).filter((w) => w.length > 1 && !STOP.has(w)).map(stem).filter((w) => w.length > 1);
+  const near = (a, b) => { if (Math.abs(a.length - b.length) > 1 || a.length < 4) return false; let i = 0, j = 0, e = 0; // one letter off
+    while (i < a.length && j < b.length) { if (a[i] === b[j]) { i++; j++; continue; } if (++e > 1) return false; if (a.length > b.length) i++; else if (b.length > a.length) j++; else { i++; j++; } } return e + (a.length - i) + (b.length - j) <= 1; };
+  const DOC = FILES.map((f) => { const k = KB[f.id] || { p: "", i: "", pr: "", why: f.t }; return { f, why: k.why,
+    P: toks(f.t + " " + (NAME[f.id] || "") + " " + k.p + " " + f.k), I: toks(k.i), PR: toks(k.pr), pairs: norm(k.p) }; });
+  const hit = (x, list) => list.some((y) => y === x) ? 1 : list.some((y) => x.length > 2 && y.length > 2 && (y.startsWith(x) || x.startsWith(y))) ? 0.7 : list.some((y) => near(x, y)) ? 0.6 : 0;
+  const think = (q) => { const t = toks(q), raw = norm(q);
+    return DOC.map((d) => { let s = 0; t.forEach((x) => { s += 3 * hit(x, d.P) + 2 * hit(x, d.I) + 2 * hit(x, d.PR); });
+      // whole phrases people say («تحت العين»، «عرق النسا») weigh more
+      for (let i = 0; i + 1 < t.length; i++) if (d.pairs.includes(t[i] + " ") && d.pairs.includes(t[i + 1])) s += 2;
+      if (raw.length > 3 && d.pairs.includes(raw)) s += 4; return { d, s }; }).filter((r) => r.s >= 2).sort((a, b) => b.s - a.s); };
+
+  const box = document.getElementById("mz"), say = document.getElementById("mzSay"), shelf = document.getElementById("mzFiles"), inp = document.getElementById("mzQ");
+  const TILT = { 1: [-4], 2: [-7, 6], 3: [-9, 2, 11] }, lift = ["6px", "-6px", "8px"]; let tilt = TILT[3];
+  const file = (f, i, on) => `<button type="button" class="mf${on ? " hit" : ""}" data-id="${f.id}" style="--cg:${G[f.c].c};--r:${tilt[i]}deg;--y:${lift[i]};--d:${i * 0.08}s" aria-label="افتح ${f.t}"><span class="im">${pic(f).replace("img/covers-s/", "img/covers-s/")}</span><b>${NAME[f.id] || f.t}</b></button>`;
+  const put = (list, on) => { tilt = TILT[Math.min(3, list.length)] || TILT[3]; shelf.innerHTML = list.slice(0, 3).map((f, i) => file(f, i, on)).join(""); };
+  const talk = (t) => { say.classList.add("swap"); setTimeout(() => { say.innerHTML = t; say.classList.remove("swap"); }, 200); };
+  put(FILES.filter((f) => f.isNew).sort((a, b) => a.isNew - b.isNew), false);
+  let tm = 0;
+  const ask = (q) => {
+    clearTimeout(tm); box.classList.add("busy"); talk("ثانية، بفكّر…");
+    tm = setTimeout(() => {
+      box.classList.remove("busy");
+      const r = think(q);
+      if (!r.length) { talk('لسه ماعنديش ملف للمشكلة دي. دوّر في الملفات تحت، أو <a href="#ask" style="color:var(--sky)">اسألني</a> ويمكن تبقى فيديو جاي.'); return; }
+      const best = r[0], top = r.filter((x) => x.s >= best.s * 0.6).slice(0, 3).map((x) => x.d.f);
+      put(top, true);
+      talk(`لقيته! ملف <b style="color:${G[best.d.f.c].c}">${NAME[best.d.f.id] || best.d.f.t}</b> فيه ${best.d.why}. دوس عليه يفتحلك${top.length > 1 ? "، وجنبه ملفات قريبة من مشكلتك." : "."}`);
+    }, 700);
+  };
+  document.getElementById("mzF").onsubmit = (e) => { e.preventDefault(); const q = inp.value.trim(); if (q) ask(q); };
+  shelf.onclick = (e) => { const b = e.target.closest(".mf"); if (b) show(b.dataset.id); };
+  window.MZ_THINK = think; // for checking
+})();
+
+// the question goes to his email, ready to send from the visitor's own mail app
+document.getElementById("askf").onsubmit = (e) => { e.preventDefault(); const f = e.target, n = f.n.value.trim(), q = f.q.value.trim(); if (!q) return;
+  document.getElementById("askn").hidden = false; location.href = "mailto:dr.jad.official@gmail.com?subject=" + encodeURIComponent("سؤال من الموقع" + (n ? " - " + n : "")) + "&body=" + encodeURIComponent(q); };
 </script>
 </body>
 </html>
