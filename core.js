@@ -1,12 +1,13 @@
 // Shared by the three design options: the files, the problems with their drawn icons, the reader, the scroll reveal.
-// (Each option only lays these out differently.) Images live in ../img/<id>-<n>.webp.
+// (Each option only lays these out differently.) Images live in img/<id>-<n>.webp.
 window.JAD = (() => {
   const FILES = [
-    { id: "cold", t: "منتجات البرد والزكام", c: "body", n: 3, k: "برد زكام رشح كحة زور سخونية بخاخ مناخير باراسيتامول", isNew: 1 },
-    { id: "heel", t: "علاج تشقق الكعب", c: "body", n: 2, k: "كعب شقوق رجل قدم يوريا حجر خفاف", isNew: 2 },
-    { id: "constipation", t: "علاج الإمساك", c: "body", n: 2, k: "امساك ملين ألياف قولون", isNew: 3 },
-    { id: "oily-skin", t: "روتين البشرة الدهنية", c: "skin", n: 4, k: "زيوت لمعة حبوب نياسيناميد سالسليك صن سكرين", isNew: 4 },
-    { id: "normal-skin", t: "روتين البشرة العادية", c: "skin", n: 3, k: "غسول مرطب صن سكرين فيتامين سي", isNew: 5 },
+    { id: "lice", t: "منتجات قمل المدارس", c: "hair", n: 3, k: "قمل صيبان شعر هرش مدرسة فلاية مشط بيرميثرين ديميثيكون هيدرين نايدا نيكس توبيميثرين اكتوميثرين", isNew: 1 },
+    { id: "cold", t: "منتجات البرد والزكام", c: "body", n: 3, k: "برد زكام رشح كحة زور سخونية بخاخ مناخير باراسيتامول", isNew: 2 },
+    { id: "heel", t: "علاج تشقق الكعب", c: "body", n: 2, k: "كعب شقوق رجل قدم يوريا حجر خفاف", isNew: 3 },
+    { id: "constipation", t: "علاج الإمساك", c: "body", n: 2, k: "امساك ملين ألياف قولون", isNew: 4 },
+    { id: "oily-skin", t: "روتين البشرة الدهنية", c: "skin", n: 4, k: "زيوت لمعة حبوب نياسيناميد سالسليك صن سكرين", isNew: 5 },
+    { id: "normal-skin", t: "روتين البشرة العادية", c: "skin", n: 3, k: "غسول مرطب صن سكرين فيتامين سي" },
     { id: "goose", t: "علاج جلد الوزة", c: "skin", n: 2, k: "حبوب الدراع خشونة" },
     { id: "forehead", t: "علاج حبوب الجبهة", c: "skin", n: 2, k: "حبوب فطريات" },
     { id: "pores", t: "علاج مسام الوجه", c: "skin", n: 2, k: "مسام واسعة" },

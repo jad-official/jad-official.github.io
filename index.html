@@ -220,10 +220,10 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:url("data:i
 <script src="core.js"></script>
 <script>
 const { FILES, ICON, show } = JAD;
-const NAME = { cold: "البرد والزكام", heel: "كعب القدم", constipation: "الإمساك", "oily-skin": "البشرة الدهنية", "normal-skin": "البشرة العادية", goose: "جلد الوزة", forehead: "حبوب الجبهة", pores: "مسام الوش", blackheads: "الرؤوس السودا", halat: "الهالات", baldness: "الصلع الوراثي", dandruff: "قشرة الشعر", sweat: "ريحة العرق", breath: "ريحة البق", knee: "الركبة", disc: "ألم الضهر", piles: "البواسير" };
+const NAME = { lice: "قمل المدارس", cold: "البرد والزكام", heel: "كعب القدم", constipation: "الإمساك", "oily-skin": "البشرة الدهنية", "normal-skin": "البشرة العادية", goose: "جلد الوزة", forehead: "حبوب الجبهة", pores: "مسام الوش", blackheads: "الرؤوس السودا", halat: "الهالات", baldness: "الصلع الوراثي", dandruff: "قشرة الشعر", sweat: "ريحة العرق", breath: "ريحة البق", knee: "الركبة", disc: "ألم الضهر", piles: "البواسير" };
 // the two words of a cover, the second in orange (our cover rule)
 const TITLE = { forehead: ["حبوب", "الجبهة!"], pores: ["مسام", "الوش!"], blackheads: ["الرؤوس", "السودا!"], halat: ["الهالات", "السودا!"], baldness: ["الصلع", "الوراثي!"], dandruff: ["قشرة", "الشعر!"], breath: ["ريحة", "البق!"], knee: ["وجع", "الركبة!"], disc: ["ألم", "الضهر!"], piles: ["البواسير", "!"] };
-const COVER = new Set(["cold", "heel", "constipation", "goose", "oily-skin", "normal-skin", "sweat", "pores", "forehead", "knee", "piles", "baldness", "disc", "breath", "blackheads", "halat", "dandruff"]);
+const COVER = new Set(["lice", "cold", "heel", "constipation", "goose", "oily-skin", "normal-skin", "sweat", "pores", "forehead", "knee", "piles", "baldness", "disc", "breath", "blackheads", "halat", "dandruff"]);
 const G = { skin: { t: "البشرة", c: "#FFB627" }, hair: { t: "الشعر", c: "#FF4D7D" }, body: { t: "الجسم", c: "#22D37F" }, smell: { t: "النظافة", c: "#3FA9FF" } };
 const pic = (f) => COVER.has(f.id) ? `<img src="img/covers-s/${f.id}.webp" alt="${NAME[f.id]}" width="360" height="640" decoding="async" draggable="false">`
   : `<span class="gen"><span class="t">${TITLE[f.id][0]} <span>${TITLE[f.id][1]}</span></span>${ICON[f.c]}</span>`;
@@ -328,6 +328,7 @@ addEventListener("keydown", (e) => { if (e.key === "ArrowLeft") all.go(1); if (e
 // its PDF (taken from the files themselves, 2026-12-17). He reads the visitor's words, scores each file and says why he chose it.
 (() => {
   const KB = {
+    lice: { p: "قمل قمله القمل صيبان سيبان بيض القمل حشرات في الشعر بنتي ابني راجع من المدرسه بيهرش في راسه هرش الراس عدوي المدرسه", i: "بيرميثرين ديميثيكون مشط رفيع فلايه بلسم لوشن القمل", pr: "Topimethrin Ectomethrin Hedrin Nyda Nix Ultra LiceMeister نيكس توبيميثرين اكتوميثرين هيدرين نايدا", why: "لوشن يقتل القمل الحي، وفلاية تشيل الصيبان" },
     cold: { p: "برد زكام رشح مناخيري مسدوده مقفوله بتسيل عطس بعطس كحه زوري بيوجعني احتقان الزور سخونيه حراره تكسير جسمي مكسر دور برد انفلونزا", i: "مية بحر مالحه بخاخ باراسيتامول اوكسي ميتازولين زيلوميتازولين عسل", pr: "Eau De Mer Physiomer Abimol Panadol Normifrin Otrivin فيزيومير ابيمول بنادول نورميفرين اوتريفين", why: "مية مالحة للمناخير، باراسيتامول للسخونية، وبخاخة ٣ أيام بس" },
     heel: { p: "كعب كعبي مشقق تشقق شقوق رجلي قدم قدمي ناشف خشن جلد الرجل", i: "يوريا 25 مقشر", pr: "Eucerin UreaRepair Foot Eveline Revitalum Feetcalm يوسيرين ايفلين فيتكالم", why: "كريمات يوريا للكعب المشقق" },
     constipation: { p: "امساك ممسوك مش بدخل الحمام حمام ناشف براز ناشف بطني منفوخه انتفاخ قولون", i: "الياف ملين لاكتولوز", pr: "Fybogel Colomucil Duphalac Movicol فيبوجيل كولوميوسيل دوفالاك موفيكول", why: "ألياف وملينات آمنة للإمساك" },
